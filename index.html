@@ -12,242 +12,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --gold:#b89040;--gold-l:#d4aa5a;--gold-pale:#f7f0de;
-  --deep:#0c0a06;--cream:#faf8f2;--white:#ffffff;
-  --text:#211e18;--muted:#7a6e5e;--faint:#c8bfae;
-  --border:rgba(184,144,64,0.22);--border-s:rgba(184,144,64,0.45);
-}
 html{scroll-behavior:smooth}
-body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--text);font-weight:300;font-size:16px;line-height:1.7;overflow-x:hidden}
-
-/* ── NAV ── */
-nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:1.1rem 5%;display:flex;align-items:center;justify-content:space-between;background:rgba(250,248,242,0.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
-.nav-brand{display:flex;flex-direction:column;line-height:1;text-decoration:none}
-.nav-brand-main{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:600;letter-spacing:.1em;color:var(--deep)}
-.nav-brand-main span{color:var(--gold)}
-.nav-brand-sub{font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-top:1px}
-
-/* desktop links */
-.nav-links{display:flex;gap:2.2rem;list-style:none;align-items:center}
-.nav-links a{text-decoration:none;color:var(--muted);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;transition:color .2s}
-.nav-links a:hover{color:var(--gold)}
-.nav-cta{padding:.62rem 1.6rem;background:var(--gold);color:#fff;font-family:'Outfit',sans-serif;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;transition:background .25s,transform .2s;white-space:nowrap}
-.nav-cta:hover{background:var(--gold-l);transform:translateY(-1px)}
-
-/* hamburger button */
-.nav-hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;background:none;border:none;cursor:pointer;padding:4px;z-index:300}
-.nav-hamburger span{display:block;width:24px;height:2px;background:var(--deep);border-radius:2px;transition:all .3s ease}
-.nav-hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-.nav-hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
-.nav-hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-
-/* mobile drawer */
-.nav-drawer{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:250;flex-direction:column;background:rgba(250,248,242,0.98);backdrop-filter:blur(18px);padding:5.5rem 2rem 2rem;opacity:0;pointer-events:none;transition:opacity .3s ease}
-.nav-drawer.open{opacity:1;pointer-events:all}
-.nav-drawer ul{list-style:none;display:flex;flex-direction:column;gap:0;border-top:1px solid var(--border)}
-.nav-drawer ul li{border-bottom:1px solid var(--border)}
-.nav-drawer ul li a{display:block;padding:1.1rem .5rem;font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text);text-decoration:none;transition:color .2s,padding-left .2s}
-.nav-drawer ul li a:hover{color:var(--gold);padding-left:1rem}
-.nav-drawer .drawer-cta{display:block;margin-top:2rem;padding:1rem 2rem;background:var(--gold);color:#fff;text-align:center;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;transition:background .25s}
-.nav-drawer .drawer-cta:hover{background:var(--gold-l)}
-
-@media(max-width:900px){
-  .nav-links,.nav-cta{display:none}
-  .nav-hamburger{display:flex}
-  .nav-drawer{display:flex}
-}
-
-/* ── HERO ── */
-.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden}
-.hero-left{display:flex;flex-direction:column;justify-content:center;padding:8rem 5% 6rem 7%;position:relative;z-index:2}
-.eyebrow{font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:1.4rem;display:flex;align-items:center;gap:.9rem}
-.eyebrow::before{content:'';width:2.5rem;height:1px;background:var(--gold);flex-shrink:0}
-.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,4.8vw,5.2rem);font-weight:300;line-height:1.07;color:var(--deep);margin-bottom:1.8rem}
-.hero h1 em{font-style:italic;color:var(--gold)}
-.hero-sub{font-size:.92rem;color:var(--muted);max-width:27rem;line-height:1.95;margin-bottom:1rem}
-.domain-pills{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2.5rem}
-.pill{padding:.28rem .85rem;border:1px solid var(--border-s);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);background:rgba(184,144,64,.06)}
-.btn-row{display:flex;gap:1rem;flex-wrap:wrap}
-.btn-p{display:inline-block;padding:.9rem 2.2rem;background:var(--gold);color:#fff;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;transition:background .25s,transform .2s;border:none;cursor:pointer}
-.btn-p:hover{background:var(--gold-l);transform:translateY(-1px)}
-.btn-o{display:inline-block;padding:.88rem 2.2rem;border:1px solid var(--gold);color:var(--gold);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;transition:all .25s;background:transparent}
-.btn-o:hover{background:var(--gold-pale)}
-
-.hero-right{background:linear-gradient(135deg,#100d06 0%,#1a1200 40%,#0a0f1a 100%);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
-.hero-photo{width:100%;height:100%;object-fit:cover;opacity:.55;position:absolute;inset:0}
-.hero-photo-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(16,13,6,.7) 0%,rgba(10,15,26,.5) 100%)}
-.hero-gem{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:2rem;padding:3rem}
-.gem-float{animation:float 7s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
-.hero-badge{border:1px solid rgba(184,144,64,.4);padding:1.2rem 2rem;text-align:center;backdrop-filter:blur(6px);background:rgba(0,0,0,.25)}
-.hero-badge-star{font-size:1.1rem;color:var(--gold);letter-spacing:.15em;margin-bottom:.4rem}
-.hero-badge-text{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.55)}
-
-/* ── STATS ── */
-.stats{background:var(--deep);display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(184,144,64,.15)}
-.stat{padding:2.2rem 1.5rem;text-align:center;border-right:1px solid rgba(184,144,64,.08)}
-.stat:last-child{border-right:none}
-.stat-n{font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:300;color:var(--gold);line-height:1;margin-bottom:.4rem}
-.stat-l{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.38)}
-
-/* ── GENERIC SECTION ── */
-.sec{padding:6.5rem 7%}
-.sec-header{margin-bottom:3.5rem}
-.sec-eye{font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:.8rem;margin-bottom:.9rem}
-.sec-eye::after{content:'';width:2.5rem;height:1px;background:var(--gold)}
-.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.2vw,3.3rem);font-weight:300;color:var(--deep);line-height:1.12}
-.sec-title em{font-style:italic;color:var(--gold)}
-
-/* ── COLLECTION ── */
-.gems-bg{background:#fff}
-.gems-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(0,0,0,.05)}
-.gcard{background:var(--cream);overflow:hidden;cursor:pointer;transition:transform .3s;position:relative}
-.gcard:hover{transform:scale(1.018);z-index:2;box-shadow:0 8px 40px rgba(0,0,0,.12)}
-.gcard-vis{height:210px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.gcard-vis img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.gcard:hover .gcard-vis img{transform:scale(1.06)}
-.gcard-gem{display:flex;align-items:center;justify-content:center;height:100%;animation:float 5.5s ease-in-out infinite}
-.gcard:nth-child(2) .gcard-gem{animation-delay:-1.8s}
-.gcard:nth-child(3) .gcard-gem{animation-delay:-3.5s}
-.gcard:nth-child(4) .gcard-gem{animation-delay:-0.6s}
-.gcard:nth-child(5) .gcard-gem{animation-delay:-2.8s}
-.gcard:nth-child(6) .gcard-gem{animation-delay:-4.2s}
-.gcard-info{padding:1.4rem 1.8rem 1.8rem;border-top:1px solid var(--border)}
-.gcard-name{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:400;color:var(--deep);margin-bottom:.2rem}
-.gcard-tag{font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem}
-.gcard-desc{font-size:.85rem;color:var(--muted);line-height:1.75}
-
-/* ── ABOUT / DARK ── */
-.dark-sec{background:var(--deep);color:rgba(255,255,255,.82);display:grid;grid-template-columns:1.1fr .9fr;gap:5rem;align-items:start}
-.dark-sec .sec-title{color:var(--cream)}
-.dark-sub{font-size:.9rem;line-height:2;color:rgba(255,255,255,.52);margin-top:1.2rem}
-.feats{margin-top:2.8rem;display:flex;flex-direction:column;gap:0}
-.feat{display:flex;gap:1.2rem;padding:1.4rem 0;border-bottom:1px solid rgba(184,144,64,.1)}
-.feat:first-child{border-top:1px solid rgba(184,144,64,.1)}
-.feat-icon{width:36px;height:36px;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;color:var(--gold);font-size:1rem}
-.feat-t{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-l);margin-bottom:.2rem}
-.feat-d{font-size:.84rem;color:rgba(255,255,255,.46);line-height:1.75}
-
-/* gallery side */
-.gallery-side{display:grid;grid-template-columns:1fr 1fr;gap:3px}
-.gallery-side img{width:100%;aspect-ratio:1;object-fit:cover;opacity:.8;transition:opacity .3s}
-.gallery-side img:hover{opacity:1}
-.gallery-side img:first-child{grid-column:1/-1;aspect-ratio:16/9}
-
-/* ── CONTACT ── */
-.contact-sec{background:var(--gold-pale)}
-.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
-.contact-cards{display:flex;flex-direction:column;gap:1.2rem}
-.ccard{background:#fff;border:1px solid var(--border);padding:1.6rem 1.8rem;display:flex;gap:1.2rem;align-items:flex-start;transition:transform .2s,box-shadow .2s}
-.ccard:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(184,144,64,.15)}
-.ccard-icon{width:38px;height:38px;background:var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.05rem;color:#fff;margin-top:2px}
-.ccard-label{font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem}
-.ccard-val{font-size:.9rem;color:var(--text);line-height:1.7}
-.ccard-val a{color:var(--text);text-decoration:none;transition:color .2s}
-.ccard-val a:hover{color:var(--gold)}
-
-/* MAP */
-.map-wrap{border:1px solid var(--border);overflow:hidden;background:#e8e0d0}
-.map-wrap iframe{display:block;width:100%;height:340px;border:none}
-.map-label{padding:1.2rem 1.6rem;background:#fff;border-top:1px solid var(--border);display:flex;align-items:center;gap:.8rem}
-.map-dot{width:10px;height:10px;border-radius:50%;background:var(--gold);flex-shrink:0;animation:pulse-dot 2s ease-in-out infinite}
-@keyframes pulse-dot{0%,100%{box-shadow:0 0 0 0 rgba(184,144,64,.6)}70%{box-shadow:0 0 0 8px rgba(184,144,64,0)}}
-.map-label-text{font-size:.8rem;color:var(--muted)}
-.map-label-text strong{color:var(--text);font-weight:500}
-
-/* DOMAINS BAR */
-.domains-bar{background:var(--deep);padding:1.5rem 7%;display:flex;align-items:center;gap:2rem;flex-wrap:wrap;border-top:1px solid rgba(184,144,64,.12)}
-.domains-label{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.35);white-space:nowrap}
-.domain-item{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--gold);letter-spacing:.05em;text-decoration:none;transition:color .2s}
-.domain-item:hover{color:var(--gold-l)}
-.domain-sep{color:rgba(184,144,64,.3);font-size:.8rem}
-
-/* ── FOOTER ── */
-footer{background:var(--deep);padding:3rem 7%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;border-top:1px solid rgba(184,144,64,.12)}
-.footer-brand{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;letter-spacing:.1em;color:var(--cream)}
-.footer-brand span{color:var(--gold)}
-.footer-links{display:flex;gap:2rem;list-style:none}
-.footer-links a{text-decoration:none;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.35);transition:color .2s}
-.footer-links a:hover{color:var(--gold)}
-.footer-copy{font-size:.72rem;color:rgba(255,255,255,.28);letter-spacing:.06em;width:100%}
-
-/* ── RESPONSIVE ── */
-@media(max-width:900px){
-  nav{padding:1rem 5%}
-  .hero{grid-template-columns:1fr;min-height:auto}
-  .hero-left{padding:7rem 5% 3rem}
-  .hero-right{height:280px}
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .sec{padding:4rem 5%}
-  .gems-grid{grid-template-columns:1fr 1fr}
-  .dark-sec{grid-template-columns:1fr}
-  .contact-inner{grid-template-columns:1fr}
-  footer{flex-direction:column;align-items:flex-start}
-  .footer-links{flex-wrap:wrap;gap:1rem}
-}
-@media(max-width:560px){
-  .gems-grid{grid-template-columns:1fr}
-  .stats{grid-template-columns:1fr 1fr}
-}
-
-/* ── GEM VARIETIES ── */
-.gv-sec { background: var(--deep); padding: 6.5rem 7%; }
-.gv-sec .sec-eye { color: var(--gold); }
-.gv-sec .sec-eye::after { background: var(--gold); }
-.gv-sec .sec-title { color: var(--cream); }
-.gv-tabs {
-  display: flex; flex-wrap: wrap; gap: 6px;
-  margin: 36px 0 0; border-bottom: 1px solid rgba(184,144,64,.18); padding-bottom: 0;
-}
-.gv-tab {
-  display: flex; align-items: center; gap: 7px;
-  padding: 10px 18px 11px; background: none; border: none;
-  border-bottom: 2px solid transparent; cursor: pointer;
-  font-family: 'Outfit', sans-serif; font-size: .7rem;
-  letter-spacing: .14em; text-transform: uppercase;
-  color: rgba(255,255,255,.38); transition: color .2s, border-color .2s;
-  margin-bottom: -1px; white-space: nowrap;
-}
-.gv-tab:hover { color: rgba(255,255,255,.72); }
-.gv-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
-.gv-tab-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; opacity: .7; }
-.gv-tab.active .gv-tab-dot { opacity: 1; }
-.gv-content { margin-top: 36px; }
-.gv-panel { display: none; }
-.gv-panel.active { display: block; }
-.gv-chips { display: flex; flex-wrap: wrap; gap: 10px; }
-.gv-chip {
-  padding: 9px 20px; border: 1px solid rgba(184,144,64,.18);
-  background: rgba(255,255,255,.03); font-size: .83rem;
-  color: rgba(255,255,255,.6); letter-spacing: .04em;
-  cursor: default; transition: all .22s; position: relative; overflow: hidden;
-}
-.gv-chip::before {
-  content:''; position:absolute; inset:0;
-  background:linear-gradient(135deg,rgba(184,144,64,.1) 0%,transparent 60%);
-  opacity:0; transition:opacity .22s;
-}
-.gv-chip:hover { border-color:rgba(184,144,64,.5); color:var(--gold-l); transform:translateY(-1px); box-shadow:0 4px 18px rgba(0,0,0,.35); }
-.gv-chip:hover::before { opacity:1; }
-.gv-subgroup { margin-bottom: 28px; }
-.gv-sublabel {
-  font-family: 'Outfit', sans-serif; font-size: .65rem;
-  letter-spacing: .2em; text-transform: uppercase; color: var(--gold);
-  margin-bottom: 12px; display: flex; align-items: center; gap: 10px;
-}
-.gv-sublabel::after { content:''; flex:1; height:1px; background:rgba(184,144,64,.15); }
-@media(max-width:700px){
-  .gv-tab { padding: 8px 12px 9px; font-size: .62rem; }
-}
 </style>
 </head>
 <body>
 
+<!-- ══ HEADER ══ -->
+<header role="banner">
 <!-- ══ NAV ══ -->
-<nav>
+<nav aria-label="Primary navigation">
   <a href="#home" class="nav-brand">
     <span class="nav-brand-main">Raw<span>Gems</span></span>
     <span class="nav-brand-sub">Rohana Gems · Ceylon Spinel · Sri Lanka</span>
@@ -262,13 +38,13 @@ footer{background:var(--deep);padding:3rem 7%;display:flex;align-items:center;ju
   </ul>
   <a href="https://wa.me/94719759280?text=Hello%20Raw%20Gems%2C%20I%20am%20interested%20in%20your%20gemstones" target="_blank" class="nav-cta">WhatsApp Us</a>
   <!-- hamburger -->
-  <button class="nav-hamburger" id="menuBtn" aria-label="Open menu">
+  <button class="nav-hamburger" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navDrawer">
     <span></span><span></span><span></span>
   </button>
 </nav>
 
-<!-- mobile drawer -->
-<div class="nav-drawer" id="navDrawer">
+<!-- Mobile Drawer -->
+<div class="nav-drawer" id="navDrawer" role="dialog" aria-modal="true">
   <ul>
     <li><a href="#collection" class="drawer-link">Collection</a></li>
     <li><a href="#gem-varieties" class="drawer-link">Gem Varieties</a></li>
@@ -279,25 +55,13 @@ footer{background:var(--deep);padding:3rem 7%;display:flex;align-items:center;ju
   </ul>
   <a href="https://wa.me/94719759280?text=Hello%20Raw%20Gems%2C%20I%20am%20interested%20in%20your%20gemstones" target="_blank" class="drawer-cta">💬 WhatsApp Us Now</a>
 </div>
+<div class="nav-backdrop" id="navBackdrop"></div>
+</header>
 
-<script>
-  const btn = document.getElementById('menuBtn');
-  const drawer = document.getElementById('navDrawer');
-  btn.addEventListener('click', () => {
-    btn.classList.toggle('open');
-    drawer.classList.toggle('open');
-    document.body.style.overflow = drawer.classList.contains('open') ? 'hidden' : '';
-  });
-  document.querySelectorAll('.drawer-link').forEach(link => {
-    link.addEventListener('click', () => {
-      btn.classList.remove('open');
-      drawer.classList.remove('open');
-      document.body.style.overflow = '';
-    });
-  });
-</script>
+<script src="js/menu.js"></script>
 
-<!-- ══ HERO ══ -->
+<!-- ══ MAIN CONTENT ══ -->
+<main role="main">
 <section class="hero" id="home">
   <div class="hero-left">
     <div class="eyebrow">Embilipitiya · Sri Lanka · Est. 2010</div>
@@ -523,83 +287,12 @@ footer{background:var(--deep);padding:3rem 7%;display:flex;align-items:center;ju
   <div id="gvContent" class="gv-content"></div>
 </section>
 
-<script>
-(function(){
-const gemGroups = {
-  Quartz:["Amethyst","Citrine","Smoky Quartz","Rose Quartz","Rock Crystal"],
-  Corundum:[
-    {group:'Blue Sapphire',stones:['Deep Blue','Light Blue','Dark Blue']},
-    {group:'Padparadscha Sapphire',stones:['Pinkish-Orange','Salmon Color']},
-    {group:'Fancy Colored Sapphires',stones:['Yellow Sapphire','Green Sapphire','Purple Sapphire','White (Colorless)','Black Sapphire']},
-    {group:'Star Sapphire',stones:['Blue Star Sapphire','Black Star Sapphire']},
-    {group:'Color-Change Sapphire',stones:['Daylight Blue','Incandescent Purple/Violet']},
-  ],
-  Beryl:["Emerald","Aquamarine","Morganite","Goshenite","Heliodor"],
-  Feldspar:["Moonstone","Labradorite","Sunstone","Amazonite"],
-  Garnet:["Almandine","Pyrope","Spessartite","Rhodolite","Tsavorite","Andradite"],
-  Olivine:["Peridot"],
-  Spinel:["Red Spinel","Blue Spinel","Pink Spinel"],
-  Tourmaline:["Paraiba","Rubellite","Indicolite","Watermelon Tourmaline"],
-  Zircon:["Blue Zircon","White Zircon","Yellow Zircon"],
-  Topaz:["Imperial Topaz","Blue Topaz","White Topaz"],
-  Chalcedony:["Agate","Carnelian","Onyx","Chrysoprase","Jasper"],
-  Opal:["White Opal","Black Opal","Fire Opal"],
-  "Lapis Lazuli":["Lapis (Lazurite)"],
-  Turquoise:["Turquoise"],
-  Diamond:["Natural Diamond","Fancy Colored Diamond"],
-};
-const colors={
-  Quartz:'#9B7DD4',Corundum:'#4A90D9',Beryl:'#5DBD8A',Feldspar:'#E8C56A',
-  Garnet:'#C94040',Olivine:'#7EC87E',Spinel:'#E05C80',Tourmaline:'#38BEB0',
-  Zircon:'#70B8E8',Topaz:'#E8A855',Chalcedony:'#A0A0C8',Opal:'#D4A0C8',
-  "Lapis Lazuli":'#2B5FA0',Turquoise:'#48B8A8',Diamond:'#C8E0F0',
-};
-function slug(s){return s.toLowerCase().replace(/\s+/g,'-').replace(/[^a-z0-9-]/g,'');}
-
-const tabsEl   = document.getElementById('gvTabs');
-const contentEl= document.getElementById('gvContent');
-
-Object.entries(gemGroups).forEach(([family, val], idx) => {
-  const color = colors[family]||'#b89040';
-  const isNested = Array.isArray(val) && typeof val[0]==='object';
-  const count = isNested ? val.reduce((s,g)=>s+g.stones.length,0) : val.length;
-
-  // Tab
-  const tab = document.createElement('button');
-  tab.className = 'gv-tab' + (idx===0?' active':'');
-  tab.dataset.panel = slug(family);
-  tab.innerHTML = `<span class="gv-tab-dot" style="background:${color}"></span>${family}`;
-  tab.addEventListener('click', () => {
-    document.querySelectorAll('.gv-tab').forEach(t=>t.classList.remove('active'));
-    document.querySelectorAll('.gv-panel').forEach(p=>p.classList.remove('active'));
-    tab.classList.add('active');
-    document.getElementById('gvp-'+slug(family)).classList.add('active');
-  });
-  tabsEl.appendChild(tab);
-
-  // Panel
-  const panel = document.createElement('div');
-  panel.className = 'gv-panel' + (idx===0?' active':'');
-  panel.id = 'gvp-'+slug(family);
-
-  if(isNested){
-    panel.innerHTML = val.map(sg=>`
-      <div class="gv-subgroup">
-        <div class="gv-sublabel">${sg.group}</div>
-        <div class="gv-chips">${sg.stones.map(s=>`<div class="gv-chip" style="border-left:2px solid ${color}40">${s}</div>`).join('')}</div>
-      </div>`).join('');
-  } else {
-    panel.innerHTML = `<div class="gv-chips">${val.map(s=>`<div class="gv-chip" style="border-left:2px solid ${color}40">${s}</div>`).join('')}</div>`;
-  }
-  contentEl.appendChild(panel);
-});
-})();
-</script>
+<script src="js/gems.js"></script>
 
 <!-- ══ ABOUT ══ -->
 <section id="about" class="sec dark-sec">
   <div>
-    <div class="sec-eye" style="color:var(--gold)">Who We Are</div>
+    <div class="sec-eye">Who We Are</div>
     <h2 class="sec-title">Raw Gems · <em>Rohana Gems</em><br>· Ceylon Spinel</h2>
     <p class="dark-sub">Three names, one family, one mission — bringing the world's finest Ceylon gemstones directly to collectors, jewellers, and gem lovers worldwide. We operate from Embilipitiya, Sri Lanka, with direct access to mines across the island.</p>
     <div class="feats">
@@ -639,19 +332,19 @@ Object.entries(gemGroups).forEach(([family, val], idx) => {
   <div class="contact-inner">
     <div class="contact-cards">
 
-      <a href="https://wa.me/94719759280?text=Hello%20Raw%20Gems%2C%20I%20am%20interested%20in%20your%20gemstones" target="_blank" class="ccard" style="text-decoration:none">
+      <a href="https://wa.me/94719759280?text=Hello%20Raw%20Gems%2C%20I%20am%20interested%20in%20your%20gemstones" target="_blank" class="ccard">
         <div class="ccard-icon">💬</div>
         <div>
           <div class="ccard-label">WhatsApp (Primary)</div>
-          <div class="ccard-val">+94 71 975 9280<br><span style="font-size:.8rem;color:var(--muted)">Tap to chat instantly</span></div>
+          <div class="ccard-val">+94 71 975 9280<br><span>Tap to chat instantly</span></div>
         </div>
       </a>
 
-      <a href="https://wa.me/94767158776?text=Hello%20Raw%20Gems%2C%20I%20am%20interested%20in%20your%20gemstones" target="_blank" class="ccard" style="text-decoration:none">
+      <a href="https://wa.me/94767158776?text=Hello%20Raw%20Gems%2C%20I%20am%20interested%20in%20your%20gemstones" target="_blank" class="ccard">
         <div class="ccard-icon">💬</div>
         <div>
           <div class="ccard-label">WhatsApp (Secondary)</div>
-          <div class="ccard-val">+94 76 715 8776<br><span style="font-size:.8rem;color:var(--muted)">Alternative WhatsApp line</span></div>
+          <div class="ccard-val">+94 76 715 8776<br><span>Alternative WhatsApp line</span></div>
         </div>
       </a>
 
@@ -681,7 +374,7 @@ Object.entries(gemGroups).forEach(([family, val], idx) => {
         <div class="ccard-icon">📍</div>
         <div>
           <div class="ccard-label">Location</div>
-          <div class="ccard-val">97, Yaya-02, D-10 Canal<br>Embilipitiya 70180, Sri Lanka<br><span style="font-size:.8rem;color:var(--muted)">Mon–Sun: 6:00 AM – 6:00 PM</span></div>
+          <div class="ccard-val">97, Yaya-02, D-10 Canal<br>Embilipitiya 70180, Sri Lanka<br><span>Mon–Sun: 6:00 AM – 6:00 PM</span></div>
         </div>
       </div>
 
@@ -702,8 +395,8 @@ Object.entries(gemGroups).forEach(([family, val], idx) => {
         <div class="map-dot"></div>
         <div class="map-label-text"><strong>Raw Gems</strong> · Embilipitiya, Sri Lanka · ★ 5.0 on Google</div>
       </div>
-      <div style="margin-top:1.2rem">
-        <a href="https://maps.google.com/?cid=6755712141076652445" target="_blank" class="btn-p" style="display:inline-block">Open in Google Maps</a>
+      <div class="map-actions">
+        <a href="https://maps.google.com/?cid=6755712141076652445" target="_blank" class="btn-p btn-inline">Open in Google Maps</a>
       </div>
     </div>
   </div>
@@ -716,10 +409,11 @@ Object.entries(gemGroups).forEach(([family, val], idx) => {
   <span class="domain-sep">·</span>
   <a href="https://ceylonspinel.com" target="_blank" class="domain-item">ceylonspinel.com</a>
   <span class="domain-sep">·</span>
-  <span class="domain-item" style="cursor:default">Rohana Gems</span>
+  <span class="domain-item no-link">Rohana Gems</span>
   <span class="domain-sep">·</span>
   <a href="https://maps.google.com/?cid=6755712141076652445" target="_blank" class="domain-item">Google Maps ↗</a>
 </div>
+</main>
 
 <!-- ══ FOOTER ══ -->
 <footer>

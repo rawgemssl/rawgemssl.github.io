@@ -45,6 +45,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:1.1rem 5%;display:fl
 .nav-hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 
 /* mobile drawer */
+.nav-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.36);backdrop-filter:blur(2px);z-index:240;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.nav-backdrop.open{display:block;opacity:1;pointer-events:auto}
 .nav-drawer{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:250;flex-direction:column;background:rgba(250,248,242,0.98);backdrop-filter:blur(18px);padding:5.5rem 2rem 2rem;opacity:0;pointer-events:none;transition:opacity .3s ease}
 .nav-drawer.open{opacity:1;pointer-events:all}
 .nav-drawer ul{list-style:none;display:flex;flex-direction:column;gap:0;border-top:1px solid var(--border)}
@@ -211,7 +213,7 @@ footer{background:var(--deep);padding:3rem 7%;display:flex;align-items:center;ju
   </ul>
   <a href="https://wa.me/94719759280?text=Hello%20Raw%20Gems%2C%20I%20am%20interested%20in%20your%20gemstones" target="_blank" class="nav-cta">WhatsApp Us</a>
   <!-- hamburger -->
-  <button class="nav-hamburger" id="menuBtn" aria-label="Open menu">
+  <button class="nav-hamburger" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
 </nav>
@@ -227,21 +229,38 @@ footer{background:var(--deep);padding:3rem 7%;display:flex;align-items:center;ju
   </ul>
   <a href="https://wa.me/94719759280?text=Hello%20Raw%20Gems%2C%20I%20am%20interested%20in%20your%20gemstones" target="_blank" class="drawer-cta">💬 WhatsApp Us Now</a>
 </div>
+<div class="nav-backdrop" id="navBackdrop"></div>
 
 <script>
   const btn = document.getElementById('menuBtn');
   const drawer = document.getElementById('navDrawer');
+  const backdrop = document.getElementById('navBackdrop');
+
+  const closeNav = () => {
+    btn.classList.remove('open');
+    drawer.classList.remove('open');
+    backdrop.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  };
+
+  const openNav = () => {
+    btn.classList.add('open');
+    drawer.classList.add('open');
+    backdrop.classList.add('open');
+    btn.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  };
+
   btn.addEventListener('click', () => {
-    btn.classList.toggle('open');
-    drawer.classList.toggle('open');
-    document.body.style.overflow = drawer.classList.contains('open') ? 'hidden' : '';
+    const isOpen = drawer.classList.contains('open');
+    isOpen ? closeNav() : openNav();
   });
+
+  backdrop.addEventListener('click', closeNav);
+
   document.querySelectorAll('.drawer-link').forEach(link => {
-    link.addEventListener('click', () => {
-      btn.classList.remove('open');
-      drawer.classList.remove('open');
-      document.body.style.overflow = '';
-    });
+    link.addEventListener('click', closeNav);
   });
 </script>
 
